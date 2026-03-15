@@ -135,9 +135,10 @@ export const KozSettings: React.FC = () => {
   const initialPrompt = getSetting("whisper_initial_prompt") ?? "";
 
   const refresh = useCallback(async () => {
-    const { refreshSettings } = await import(
-      "../../../stores/settingsStore"
-    ).then((m) => m.useSettingsStore.getState());
+    const { refreshSettings } =
+      await import("../../../stores/settingsStore").then((m) =>
+        m.useSettingsStore.getState(),
+      );
     await refreshSettings();
     setRefreshKey((k) => k + 1);
   }, []);
