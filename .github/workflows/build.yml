@@ -92,8 +92,7 @@ jobs:
       - name: install Rust stable
         uses: dtolnay/rust-toolchain@stable
         with:
-          # Those targets are only used on macos runners so it's in an `if` to slightly speed up windows and linux builds.
-          targets: ${{ contains(inputs.platform, 'macos') && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+          targets: ${{ inputs.target }}
 
       - name: Rust cache
         uses: swatinem/rust-cache@v2
@@ -263,6 +262,11 @@ jobs:
           fi
           echo "platform=${patched_platform}" >> $GITHUB_OUTPUT
 
+      - name: Verify Bun installation
+        run: |
+          bun --version
+          bun install --frozen-lockfile
+
       - name: Build with Tauri
         uses: tauri-apps/tauri-action@v0
         env:
@@ -286,6 +290,7 @@ jobs:
           releaseName: ${{ inputs.release-id && format('v{0}', steps.get-version.outputs.version) || '' }}
           releaseId: ${{ inputs.release-id }}
           assetNamePattern: ${{ steps.patch-release-name.outputs.platform }}
+          tauriScript: bun tauri
           args: ${{ inputs.build-args }}
 
       - name: Upload artifacts (macOS)
