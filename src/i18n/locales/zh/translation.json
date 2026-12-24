@@ -88,7 +88,7 @@
     },
     "permissions": {
       "title": "需要权限",
-      "description": "Handy 需要一些权限才能正常工作。",
+      "description": "Koz 需要一些权限才能正常工作。",
       "microphone": {
         "title": "麦克风访问",
         "description": "需要听取您的语音进行转录。"
@@ -162,7 +162,7 @@
     "general": {
       "title": "通用",
       "shortcut": {
-        "title": "Handy 快捷键",
+        "title": "Koz 快捷键",
         "description": "配置启动语音转文字录制的键盘快捷键",
         "loading": "加载快捷键中...",
         "none": "未配置快捷键",
@@ -243,11 +243,11 @@
       },
       "autostart": {
         "label": "开机启动",
-        "description": "登录计算机时自动启动 Handy。"
+        "description": "登录计算机时自动启动 Koz。"
       },
       "showTrayIcon": {
         "label": "显示托盘图标",
-        "description": "在系统托盘中显示 Handy 图标。"
+        "description": "在系统托盘中显示 Koz 图标。"
       },
       "overlay": {
         "title": "悬浮窗位置",
@@ -408,7 +408,7 @@
       },
       "updateChecks": {
         "label": "检查更新",
-        "description": "自动检查 Handy 的新版本"
+        "description": "自动检查 Koz 的新版本"
       },
       "soundTheme": {
         "label": "声音主题",
@@ -472,11 +472,11 @@
       "title": "关于",
       "version": {
         "title": "版本",
-        "description": "Handy 的当前版本"
+        "description": "Koz 的当前版本"
       },
       "appDataDirectory": {
         "title": "应用数据目录",
-        "description": "Handy 存储数据的位置"
+        "description": "Koz 存储数据的位置"
       },
       "sourceCode": {
         "title": "源代码",
@@ -490,11 +490,52 @@
       },
       "acknowledgments": {
         "title": "致谢",
+        "handy": {
+          "title": "Handy",
+          "description": "Koz 所基于的项目",
+          "details": "Koz 基于 Handy，这是由 CJ Pais 及贡献者开发的开源语音输入应用。"
+        },
         "whisper": {
           "title": "Whisper.cpp",
           "description": "OpenAI Whisper 自动语音识别模型的高性能推理",
-          "details": "Handy 使用 Whisper.cpp 进行快速的本地语音转文字处理。感谢 Georgi Gerganov 和贡献者们的出色工作。"
+          "details": "Koz 使用 Whisper.cpp 进行快速的本地语音转文字处理。感谢 Georgi Gerganov 和贡献者们的出色工作。"
         }
+      }
+    },
+    "koz": {
+      "wakeWord": {
+        "title": "唤醒词",
+        "label": "语音命令",
+        "description": "用唤醒词加模式结束听写，例如“{{example}}”。",
+        "word": "唤醒词",
+        "wordDescription": "用来引出模式的词。请选择你从不在句末说的词。"
+      },
+      "modes": {
+        "title": "模式",
+        "name": "模式名称",
+        "trigger": "触发词",
+        "raw": "原始文本",
+        "add": "添加模式",
+        "duplicate": "该触发词已被其他模式使用。",
+        "needsAiModel": "改写文本的模式需要 AI 模型。请在后处理中选择。",
+        "showPostProcessing": "显示后处理"
+      },
+      "routing": {
+        "title": "自动选择模型",
+        "label": "按时长选择模型",
+        "description": "短听写使用快速模型，长听写使用精确模型。",
+        "threshold": "界限（秒）",
+        "thresholdDescription": "5 到 120 秒。",
+        "short": "短听写",
+        "shortDescription": "低于界限时使用的模型。",
+        "long": "长听写",
+        "longDescription": "达到界限后使用的模型。",
+        "selectedModel": "已选模型"
+      },
+      "whisper": {
+        "title": "Whisper",
+        "label": "语言提示",
+        "description": "用你所说语言写的例句有助于 Whisper 识别它们。"
       }
     }
   },
@@ -536,7 +577,7 @@
   },
   "accessibility": {
     "permissionsRequired": "需要辅助功能权限",
-    "permissionsDescription": "Handy 需要辅助功能权限才能输入转录的文字。",
+    "permissionsDescription": "Koz 需要辅助功能权限才能输入转录的文字。",
     "openSettings": "打开系统设置",
     "dismiss": "关闭"
   },
@@ -545,7 +586,7 @@
   },
   "appLanguage": {
     "title": "应用语言",
-    "description": "更改 Handy 界面的语言"
+    "description": "更改 Koz 界面的语言"
   },
   "overlay": {
     "transcribing": "正在转录...",

@@ -4,17 +4,17 @@ use crate::audio_feedback::{play_feedback_sound, play_feedback_sound_blocking, S
 use crate::managers::audio::AudioRecordingManager;
 use crate::managers::history::HistoryManager;
 use crate::managers::transcription::TranscriptionManager;
-use crate::settings::{get_settings, AppSettings, KozMode, APPLE_INTELLIGENCE_PROVIDER_ID};
+use crate::settings::{get_settings, AppSettings, APPLE_INTELLIGENCE_PROVIDER_ID};
 use crate::shortcut;
-use crate::tray::{change_tray_icon, TrayIconState};
+use crate::tray::{change_tray_icon, flash_done_icon, TrayIconState};
 use crate::utils::{
     self, show_processing_overlay, show_recording_overlay, show_transcribing_overlay,
 };
+use crate::wake_word;
 use crate::TranscriptionCoordinator;
 use ferrous_opencc::{config::BuiltinConfig, OpenCC};
 use log::{debug, error, warn};
 use once_cell::sync::Lazy;
-use regex::Regex;
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::Instant;
@@ -55,47 +55,6 @@ fn strip_invisible_chars(s: &str) -> String {
 /// Removes `${output}` placeholder since the transcription is sent as the user message.
 fn build_system_prompt(prompt_template: &str) -> String {
     prompt_template.replace("${output}", "").trim().to_string()
-}
-
-/// Detect a wake word at the end of the transcribed text.
-/// Returns (cleaned_text, matching KozMode) if a wake word is found.
-fn detect_wake_word(text: &str, settings: &AppSettings) -> Option<(String, KozMode)> {
-    if !settings.wake_word_enabled || settings.wake_word_prefix.is_empty() {
-        return None;
-    }
-
-    let prefix = &settings.wake_word_prefix;
-    // Build a case-insensitive regex: \s*{prefix}\s+(\S+)\s*$
-    let pattern = format!(r"(?i)\s*{}\s+(\S+)\s*$", regex::escape(prefix));
-    let re = match Regex::new(&pattern) {
-        Ok(re) => re,
-        Err(e) => {
-            warn!("Invalid wake word regex: {}", e);
-            return None;
-        }
-    };
-
-    if let Some(caps) = re.captures(text) {
-        let suffix = caps.get(1).unwrap().as_str();
-        // Find a matching mode by wake_suffix
-        if let Some(mode) = settings
-            .koz_modes
-            .iter()
-            .find(|m| m.enabled && m.wake_suffix.eq_ignore_ascii_case(suffix))
-        {
-            let full_match = caps.get(0).unwrap();
-            let cleaned = text[..full_match.start()].trim_end().to_string();
-            debug!(
-                "Wake word detected: '{}' -> mode '{}' (suffix '{}')",
-                full_match.as_str(),
-                mode.name,
-                suffix
-            );
-            return Some((cleaned, mode.clone()));
-        }
-    }
-
-    None
 }
 
 async fn post_process_transcription(
@@ -467,26 +426,19 @@ impl ShortcutAction for TranscribeAction {
                     duration_secs
                 );
 
-                // Auto-switch model based on recording duration
+                // Auto-switch model based on recording duration. A size left unset
+                // means the model selected in the app.
                 let settings_pre = get_settings(&ah);
                 if settings_pre.auto_switch_model {
-                    let target_model =
+                    let target =
                         if duration_secs < settings_pre.auto_switch_threshold_secs as f32 {
                             settings_pre.light_model_id.as_deref()
                         } else {
                             settings_pre.heavy_model_id.as_deref()
-                        };
-                    if let Some(model_id) = target_model {
-                        let current = tm.get_current_model();
-                        if current.as_deref() != Some(model_id) {
-                            debug!(
-                                "Auto-switch: switching to model '{}' (duration={:.1}s)",
-                                model_id, duration_secs
-                            );
-                            if let Err(e) = tm.load_model(model_id) {
-                                warn!("Auto-switch: failed to load model '{}': {}", model_id, e);
-                            }
                         }
+                        .unwrap_or(&settings_pre.selected_model);
+                    if let Err(e) = tm.ensure_model(target) {
+                        warn!("Auto-switch: failed to load model '{}': {}", target, e);
                     }
                 }
 
@@ -513,18 +465,26 @@ impl ShortcutAction for TranscribeAction {
                             }
 
                             // Koz: Detect wake word and determine mode
+                            let command = settings
+                                .wake_word_enabled
+                                .then(|| {
+                                    wake_word::detect(
+                                        &final_text,
+                                        &settings.wake_word_prefix,
+                                        &settings.koz_modes,
+                                    )
+                                })
+                                .flatten();
                             let (should_post_process, override_prompt_id) =
-                                if let Some((cleaned, mode)) =
-                                    detect_wake_word(&final_text, &settings)
-                                {
-                                    final_text = cleaned;
-                                    let needs_pp = mode.prompt_id.is_some();
-                                    let pid = mode.prompt_id.clone();
+                                if let Some((cleaned, mode)) = command {
+                                    // Nothing to rewrite if only the command was spoken
+                                    let needs_pp = mode.prompt_id.is_some() && !cleaned.is_empty();
                                     debug!(
                                         "Koz mode '{}' activated (post_process={})",
                                         mode.name, needs_pp
                                     );
-                                    (needs_pp, pid)
+                                    final_text = cleaned;
+                                    (needs_pp, mode.prompt_id.clone())
                                 } else {
                                     // No wake word: use original binding behavior
                                     (post_process, None)
@@ -594,13 +554,7 @@ impl ShortcutAction for TranscribeAction {
                                     Err(e) => error!("Failed to paste transcription: {}", e),
                                 }
                                 utils::hide_recording_overlay(&ah_clone);
-                                // Show green "Done" icon briefly, then revert to Idle
-                                change_tray_icon(&ah_clone, TrayIconState::Done);
-                                let ah_timer = ah_clone.clone();
-                                tauri::async_runtime::spawn(async move {
-                                    tokio::time::sleep(std::time::Duration::from_secs(2)).await;
-                                    change_tray_icon(&ah_timer, TrayIconState::Idle);
-                                });
+                                flash_done_icon(&ah_clone);
                             })
                             .unwrap_or_else(|e| {
                                 error!("Failed to run paste on main thread: {:?}", e);

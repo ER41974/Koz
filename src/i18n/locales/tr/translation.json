@@ -88,7 +88,7 @@
     },
     "permissions": {
       "title": "İzinler Gerekli",
-      "description": "Handy'nin düzgün çalışabilmesi için birkaç izne ihtiyacı var.",
+      "description": "Koz'nin düzgün çalışabilmesi için birkaç izne ihtiyacı var.",
       "microphone": {
         "title": "Mikrofon Erişimi",
         "description": "Sesinizi transkripsiyon için alabilmek için gereklidir."
@@ -162,7 +162,7 @@
     "general": {
       "title": "Genel",
       "shortcut": {
-        "title": "Handy Kısayolları",
+        "title": "Koz Kısayolları",
         "description": "Sesle yazma kaydını başlatmak için klavye kısayollarını yapılandırın",
         "loading": "Kısayollar yükleniyor...",
         "none": "Kısayol yapılandırılmadı",
@@ -243,11 +243,11 @@
       },
       "autostart": {
         "label": "Başlangıçta Çalıştır",
-        "description": "Bilgisayara giriş yaptığınızda Handy otomatik olarak başlatılır."
+        "description": "Bilgisayara giriş yaptığınızda Koz otomatik olarak başlatılır."
       },
       "showTrayIcon": {
         "label": "Tepsi simgesini göster",
-        "description": "Handy simgesini sistem tepsisinde göster."
+        "description": "Koz simgesini sistem tepsisinde göster."
       },
       "overlay": {
         "title": "Overlay Konumu",
@@ -408,7 +408,7 @@
       },
       "updateChecks": {
         "label": "Güncellemeleri Kontrol Et",
-        "description": "Handy için yeni sürümleri otomatik olarak kontrol eder"
+        "description": "Koz için yeni sürümleri otomatik olarak kontrol eder"
       },
       "soundTheme": {
         "label": "Ses Teması",
@@ -472,11 +472,11 @@
       "title": "Hakkında",
       "version": {
         "title": "Sürüm",
-        "description": "Handy'nin mevcut sürümü"
+        "description": "Koz'nin mevcut sürümü"
       },
       "appDataDirectory": {
         "title": "Uygulama Veri Dizini",
-        "description": "Handy'nin verilerini sakladığı konum"
+        "description": "Koz'nin verilerini sakladığı konum"
       },
       "sourceCode": {
         "title": "Kaynak Kodu",
@@ -490,11 +490,52 @@
       },
       "acknowledgments": {
         "title": "Teşekkürler",
+        "handy": {
+          "title": "Handy",
+          "description": "Koz'un temel aldığı proje",
+          "details": "Koz, CJ Pais ve katkıda bulunanların açık kaynaklı dikte uygulaması Handy'yi temel alır."
+        },
         "whisper": {
           "title": "Whisper.cpp",
           "description": "OpenAI'nin Whisper otomatik konuşma tanıma modelinin yüksek performanslı çıkarımı",
-          "details": "Handy, hızlı ve yerel konuşmadan metne dönüştürme için Whisper.cpp kullanır. Georgi Gerganov ve katkıda bulunanların harika çalışmaları için teşekkür ederiz."
+          "details": "Koz, hızlı ve yerel konuşmadan metne dönüştürme için Whisper.cpp kullanır. Georgi Gerganov ve katkıda bulunanların harika çalışmaları için teşekkür ederiz."
         }
+      }
+    },
+    "koz": {
+      "wakeWord": {
+        "title": "Uyandırma sözcüğü",
+        "label": "Sesli komutlar",
+        "description": "Dikteyi uyandırma sözcüğü ve bir modla bitirin, örneğin “{{example}}”.",
+        "word": "Uyandırma sözcüğü",
+        "wordDescription": "Bir modu bildiren sözcük. Cümle sonunda hiç söylemediğiniz birini seçin."
+      },
+      "modes": {
+        "title": "Modlar",
+        "name": "Mod adı",
+        "trigger": "Tetikleyici",
+        "raw": "Ham metin",
+        "add": "Mod ekle",
+        "duplicate": "Bu tetikleyiciyi başka bir mod kullanıyor.",
+        "needsAiModel": "Metni yeniden yazan modlar bir yapay zekâ modeli gerektirir. Son İşlem bölümünden seçin.",
+        "showPostProcessing": "Son İşlem'i göster"
+      },
+      "routing": {
+        "title": "Otomatik model",
+        "label": "Modeli süreye göre seç",
+        "description": "Kısa dikteler için hızlı, uzun dikteler için hassas bir model kullanır.",
+        "threshold": "Sınır (saniye)",
+        "thresholdDescription": "5 ile 120 saniye arası.",
+        "short": "Kısa dikteler",
+        "shortDescription": "Sınırın altında kullanılan model.",
+        "long": "Uzun dikteler",
+        "longDescription": "Sınırdan itibaren kullanılan model.",
+        "selectedModel": "Seçili model"
+      },
+      "whisper": {
+        "title": "Whisper",
+        "label": "Dil ipucu",
+        "description": "Konuştuğunuz dillerde örnek bir cümle, Whisper'ın onları tanımasına yardımcı olur."
       }
     }
   },
@@ -536,7 +577,7 @@
   },
   "accessibility": {
     "permissionsRequired": "Erişilebilirlik İzinleri Gerekli",
-    "permissionsDescription": "Handy, transkribe edilen metni yazabilmek için erişilebilirlik izinlerine ihtiyaç duyar.",
+    "permissionsDescription": "Koz, transkribe edilen metni yazabilmek için erişilebilirlik izinlerine ihtiyaç duyar.",
     "openSettings": "Sistem Ayarlarını Aç",
     "dismiss": "Yoksay"
   },
@@ -545,7 +586,7 @@
   },
   "appLanguage": {
     "title": "Uygulama Dili",
-    "description": "Handy arayüzünün dilini değiştirin"
+    "description": "Koz arayüzünün dilini değiştirin"
   },
   "overlay": {
     "transcribing": "Transkribe ediliyor...",

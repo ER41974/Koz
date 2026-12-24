@@ -1,5 +1,7 @@
+use crate::managers::transcription::TranscriptionManager;
 use crate::settings::{get_settings, write_settings, KozMode};
-use tauri::AppHandle;
+use std::sync::Arc;
+use tauri::{AppHandle, Manager};
 
 #[tauri::command]
 #[specta::specta]
@@ -38,34 +40,15 @@ pub fn add_koz_mode(
 
 #[tauri::command]
 #[specta::specta]
-pub fn update_koz_mode(
-    app: AppHandle,
-    id: String,
-    name: Option<String>,
-    wake_suffix: Option<String>,
-    prompt_id: Option<Option<String>>,
-    enabled: Option<bool>,
-) -> Result<(), String> {
+pub fn update_koz_mode(app: AppHandle, mode: KozMode) -> Result<(), String> {
     let mut settings = get_settings(&app);
 
-    let mode = settings
+    let existing = settings
         .koz_modes
         .iter_mut()
-        .find(|m| m.id == id)
-        .ok_or_else(|| format!("Mode '{}' not found", id))?;
-
-    if let Some(n) = name {
-        mode.name = n;
-    }
-    if let Some(ws) = wake_suffix {
-        mode.wake_suffix = ws;
-    }
-    if let Some(pid) = prompt_id {
-        mode.prompt_id = pid;
-    }
-    if let Some(e) = enabled {
-        mode.enabled = e;
-    }
+        .find(|m| m.id == mode.id)
+        .ok_or_else(|| format!("Mode '{}' not found", mode.id))?;
+    *existing = mode;
 
     write_settings(&app, settings);
     Ok(())
@@ -124,6 +107,12 @@ pub fn set_auto_switch_model(app: AppHandle, enabled: bool) -> Result<(), String
     let mut settings = get_settings(&app);
     settings.auto_switch_model = enabled;
     write_settings(&app, settings);
+    if !enabled {
+        // Drop the light/heavy model so the next dictation loads the selected one.
+        app.state::<Arc<TranscriptionManager>>()
+            .unload_model()
+            .map_err(|e| e.to_string())?;
+    }
     Ok(())
 }
 

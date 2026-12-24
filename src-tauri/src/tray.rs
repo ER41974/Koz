@@ -3,7 +3,9 @@ use crate::managers::transcription::TranscriptionManager;
 use crate::settings;
 use crate::tray_i18n::get_tray_translations;
 use log::{error, info, warn};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
+use std::time::Duration;
 use tauri::image::Image;
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::TrayIcon;
@@ -58,14 +60,32 @@ pub fn get_icon_path(theme: AppTheme, state: TrayIconState) -> &'static str {
         (AppTheme::Light, TrayIconState::Transcribing) => "resources/tray_transcribing_dark.png",
         (AppTheme::Light, TrayIconState::Done) => "resources/tray_done_dark.png",
         // Colored theme uses colored icons (for Linux)
-        (AppTheme::Colored, TrayIconState::Idle) => "resources/handy.png",
+        (AppTheme::Colored, TrayIconState::Idle) => "resources/koz.png",
         (AppTheme::Colored, TrayIconState::Recording) => "resources/recording.png",
         (AppTheme::Colored, TrayIconState::Transcribing) => "resources/transcribing.png",
         (AppTheme::Colored, TrayIconState::Done) => "resources/done.png",
     }
 }
 
+/// Counts icon changes, so a delayed change can tell it is out of date.
+static ICON_CHANGES: AtomicU64 = AtomicU64::new(0);
+
+/// Shows the green "Done" icon for two seconds, unless another state (such as a
+/// new recording) replaces it in the meantime.
+pub fn flash_done_icon(app: &AppHandle) {
+    change_tray_icon(app, TrayIconState::Done);
+    let shown = ICON_CHANGES.load(Ordering::SeqCst);
+    let app = app.clone();
+    tauri::async_runtime::spawn(async move {
+        tokio::time::sleep(Duration::from_secs(2)).await;
+        if ICON_CHANGES.load(Ordering::SeqCst) == shown {
+            change_tray_icon(&app, TrayIconState::Idle);
+        }
+    });
+}
+
 pub fn change_tray_icon(app: &AppHandle, icon: TrayIconState) {
+    ICON_CHANGES.fetch_add(1, Ordering::SeqCst);
     let tray = app.state::<TrayIcon>();
     let theme = get_current_theme(app);
 
@@ -230,7 +250,7 @@ mod tests {
     fn build_entry(transcription: &str, post_processed: Option<&str>) -> HistoryEntry {
         HistoryEntry {
             id: 1,
-            file_name: "handy-1.wav".to_string(),
+            file_name: "koz-1.wav".to_string(),
             timestamp: 0,
             saved: false,
             title: "Recording".to_string(),

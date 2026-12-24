@@ -728,9 +728,9 @@ async addKozMode(id: string, name: string, wakeSuffix: string, promptId: string 
     else return { status: "error", error: e  as any };
 }
 },
-async updateKozMode(id: string, name: string | null, wakeSuffix: string | null, promptId: string | null, enabled: boolean | null) : Promise<Result<null, string>> {
+async updateKozMode(mode: KozMode) : Promise<Result<null, string>> {
     try {
-    return { status: "ok", data: await TAURI_INVOKE("update_koz_mode", { id, name, wakeSuffix, promptId, enabled }) };
+    return { status: "ok", data: await TAURI_INVOKE("update_koz_mode", { mode }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };

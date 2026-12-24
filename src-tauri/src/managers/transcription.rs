@@ -418,6 +418,21 @@ impl TranscriptionManager {
         });
     }
 
+    /// Makes `model_id` the loaded model, waiting for any load in progress first
+    /// so that it cannot overwrite this one.
+    pub fn ensure_model(&self, model_id: &str) -> Result<()> {
+        let mut is_loading = self.is_loading.lock().unwrap();
+        while *is_loading {
+            is_loading = self.loading_condvar.wait(is_loading).unwrap();
+        }
+        drop(is_loading);
+
+        if self.is_model_loaded() && self.get_current_model().as_deref() == Some(model_id) {
+            return Ok(());
+        }
+        self.load_model(model_id)
+    }
+
     pub fn get_current_model(&self) -> Option<String> {
         let current_model = self.current_model_id.lock().unwrap();
         current_model.clone()

@@ -88,7 +88,7 @@
     },
     "permissions": {
       "title": "Berechtigungen erforderlich",
-      "description": "Handy benötigt einige Berechtigungen, um richtig zu funktionieren.",
+      "description": "Koz benötigt einige Berechtigungen, um richtig zu funktionieren.",
       "microphone": {
         "title": "Mikrofonzugriff",
         "description": "Erforderlich, um Ihre Stimme für die Transkription zu hören."
@@ -162,7 +162,7 @@
     "general": {
       "title": "Allgemein",
       "shortcut": {
-        "title": "Handy-Tastenkürzel",
+        "title": "Koz-Tastenkürzel",
         "description": "Tastenkürzel für die Sprachaufnahme konfigurieren",
         "loading": "Tastenkürzel werden geladen...",
         "none": "Keine Tastenkürzel konfiguriert",
@@ -243,11 +243,11 @@
       },
       "autostart": {
         "label": "Beim Start ausführen",
-        "description": "Handy automatisch beim Anmelden starten."
+        "description": "Koz automatisch beim Anmelden starten."
       },
       "showTrayIcon": {
         "label": "Taskleistensymbol anzeigen",
-        "description": "Das Handy-Symbol in der Taskleiste anzeigen."
+        "description": "Das Koz-Symbol in der Taskleiste anzeigen."
       },
       "overlay": {
         "title": "Overlay-Position",
@@ -408,7 +408,7 @@
       },
       "updateChecks": {
         "label": "Nach Updates suchen",
-        "description": "Automatisch nach neuen Versionen von Handy suchen"
+        "description": "Automatisch nach neuen Versionen von Koz suchen"
       },
       "soundTheme": {
         "label": "Sound-Thema",
@@ -472,11 +472,11 @@
       "title": "Info",
       "version": {
         "title": "Version",
-        "description": "Aktuelle Version von Handy"
+        "description": "Aktuelle Version von Koz"
       },
       "appDataDirectory": {
         "title": "App-Datenverzeichnis",
-        "description": "Speicherort der Handy-Daten"
+        "description": "Speicherort der Koz-Daten"
       },
       "sourceCode": {
         "title": "Quellcode",
@@ -490,11 +490,52 @@
       },
       "acknowledgments": {
         "title": "Danksagungen",
+        "handy": {
+          "title": "Handy",
+          "description": "Das Projekt, auf dem Koz aufbaut",
+          "details": "Koz basiert auf Handy, der quelloffenen Diktier-App von CJ Pais und Mitwirkenden."
+        },
         "whisper": {
           "title": "Whisper.cpp",
           "description": "Hochleistungs-Inferenz des Whisper-Spracherkennungsmodells von OpenAI",
-          "details": "Handy verwendet Whisper.cpp für schnelle, lokale Sprach-zu-Text-Verarbeitung. Dank an Georgi Gerganov und die Mitwirkenden für ihre großartige Arbeit."
+          "details": "Koz verwendet Whisper.cpp für schnelle, lokale Sprach-zu-Text-Verarbeitung. Dank an Georgi Gerganov und die Mitwirkenden für ihre großartige Arbeit."
         }
+      }
+    },
+    "koz": {
+      "wakeWord": {
+        "title": "Aktivierungswort",
+        "label": "Sprachbefehle",
+        "description": "Beende ein Diktat mit dem Aktivierungswort und einem Modus, zum Beispiel „{{example}}“.",
+        "word": "Aktivierungswort",
+        "wordDescription": "Das Wort, das einen Modus ankündigt. Wähle eines, das du nie am Satzende sagst."
+      },
+      "modes": {
+        "title": "Modi",
+        "name": "Name des Modus",
+        "trigger": "Auslöser",
+        "raw": "Rohtext",
+        "add": "Modus hinzufügen",
+        "duplicate": "Ein anderer Modus verwendet diesen Auslöser bereits.",
+        "needsAiModel": "Modi, die deinen Text umschreiben, benötigen ein KI-Modell. Wähle eines unter Nachbearbeitung.",
+        "showPostProcessing": "Nachbearbeitung anzeigen"
+      },
+      "routing": {
+        "title": "Automatisches Modell",
+        "label": "Modell nach Dauer wählen",
+        "description": "Verwendet ein schnelles Modell für kurze und ein genaues für lange Diktate.",
+        "threshold": "Grenze (Sekunden)",
+        "thresholdDescription": "Von 5 bis 120 Sekunden.",
+        "short": "Kurze Diktate",
+        "shortDescription": "Modell unterhalb der Grenze.",
+        "long": "Lange Diktate",
+        "longDescription": "Modell ab der Grenze.",
+        "selectedModel": "Ausgewähltes Modell"
+      },
+      "whisper": {
+        "title": "Whisper",
+        "label": "Sprachhinweis",
+        "description": "Ein Beispielsatz in deinen Sprachen hilft Whisper, sie zu erkennen."
       }
     }
   },
@@ -536,7 +577,7 @@
   },
   "accessibility": {
     "permissionsRequired": "Bedienungshilfen-Berechtigungen erforderlich",
-    "permissionsDescription": "Handy benötigt Bedienungshilfen-Berechtigungen, um transkribierten Text einzugeben.",
+    "permissionsDescription": "Koz benötigt Bedienungshilfen-Berechtigungen, um transkribierten Text einzugeben.",
     "openSettings": "Systemeinstellungen öffnen",
     "dismiss": "Schließen"
   },
@@ -545,7 +586,7 @@
   },
   "appLanguage": {
     "title": "Anwendungssprache",
-    "description": "Sprache der Handy-Oberfläche ändern"
+    "description": "Sprache der Koz-Oberfläche ändern"
   },
   "overlay": {
     "transcribing": "Transkribiere...",

@@ -88,7 +88,7 @@
     },
     "permissions": {
       "title": "Cần cấp quyền",
-      "description": "Handy cần một số quyền để hoạt động bình thường.",
+      "description": "Koz cần một số quyền để hoạt động bình thường.",
       "microphone": {
         "title": "Quyền truy cập Micrô",
         "description": "Cần thiết để nghe giọng nói của bạn để chuyển đổi."
@@ -162,7 +162,7 @@
     "general": {
       "title": "Chung",
       "shortcut": {
-        "title": "Phím tắt Handy",
+        "title": "Phím tắt Koz",
         "description": "Cấu hình phím tắt để kích hoạt ghi âm chuyển đổi giọng nói thành văn bản",
         "loading": "Đang tải phím tắt...",
         "none": "Chưa cấu hình phím tắt",
@@ -243,11 +243,11 @@
       },
       "autostart": {
         "label": "Khởi động cùng hệ thống",
-        "description": "Tự động khởi động Handy khi bạn đăng nhập vào máy tính."
+        "description": "Tự động khởi động Koz khi bạn đăng nhập vào máy tính."
       },
       "showTrayIcon": {
         "label": "Hiển thị biểu tượng khay",
-        "description": "Hiển thị biểu tượng Handy trong khay hệ thống."
+        "description": "Hiển thị biểu tượng Koz trong khay hệ thống."
       },
       "overlay": {
         "title": "Vị trí lớp phủ",
@@ -408,7 +408,7 @@
       },
       "updateChecks": {
         "label": "Kiểm tra cập nhật",
-        "description": "Tự động kiểm tra phiên bản mới của Handy"
+        "description": "Tự động kiểm tra phiên bản mới của Koz"
       },
       "soundTheme": {
         "label": "Chủ đề âm thanh",
@@ -472,11 +472,11 @@
       "title": "Giới thiệu",
       "version": {
         "title": "Phiên bản",
-        "description": "Phiên bản hiện tại của Handy"
+        "description": "Phiên bản hiện tại của Koz"
       },
       "appDataDirectory": {
         "title": "Thư mục dữ liệu ứng dụng",
-        "description": "Vị trí Handy lưu trữ dữ liệu"
+        "description": "Vị trí Koz lưu trữ dữ liệu"
       },
       "sourceCode": {
         "title": "Mã nguồn",
@@ -490,11 +490,52 @@
       },
       "acknowledgments": {
         "title": "Lời cảm ơn",
+        "handy": {
+          "title": "Handy",
+          "description": "Dự án nền tảng của Koz",
+          "details": "Koz dựa trên Handy, ứng dụng đọc chính tả mã nguồn mở của CJ Pais và các cộng tác viên."
+        },
         "whisper": {
           "title": "Whisper.cpp",
           "description": "Suy luận hiệu suất cao của mô hình nhận dạng giọng nói tự động Whisper của OpenAI",
-          "details": "Handy sử dụng Whisper.cpp để xử lý chuyển đổi giọng nói thành văn bản nhanh, cục bộ. Cảm ơn công việc tuyệt vời của Georgi Gerganov và các cộng tác viên."
+          "details": "Koz sử dụng Whisper.cpp để xử lý chuyển đổi giọng nói thành văn bản nhanh, cục bộ. Cảm ơn công việc tuyệt vời của Georgi Gerganov và các cộng tác viên."
         }
+      }
+    },
+    "koz": {
+      "wakeWord": {
+        "title": "Từ khóa",
+        "label": "Lệnh thoại",
+        "description": "Kết thúc bài đọc bằng từ khóa và một chế độ, ví dụ “{{example}}”.",
+        "word": "Từ khóa",
+        "wordDescription": "Từ báo hiệu một chế độ. Hãy chọn từ bạn không bao giờ nói ở cuối câu."
+      },
+      "modes": {
+        "title": "Chế độ",
+        "name": "Tên chế độ",
+        "trigger": "Từ kích hoạt",
+        "raw": "Văn bản thô",
+        "add": "Thêm chế độ",
+        "duplicate": "Một chế độ khác đã dùng từ kích hoạt này.",
+        "needsAiModel": "Các chế độ viết lại văn bản cần một mô hình AI. Hãy chọn trong phần Xử lý sau.",
+        "showPostProcessing": "Hiện Xử lý sau"
+      },
+      "routing": {
+        "title": "Mô hình tự động",
+        "label": "Chọn mô hình theo thời lượng",
+        "description": "Dùng mô hình nhanh cho bài đọc ngắn và mô hình chính xác cho bài đọc dài.",
+        "threshold": "Giới hạn (giây)",
+        "thresholdDescription": "Từ 5 đến 120 giây.",
+        "short": "Bài đọc ngắn",
+        "shortDescription": "Mô hình dùng khi dưới giới hạn.",
+        "long": "Bài đọc dài",
+        "longDescription": "Mô hình dùng từ giới hạn trở lên.",
+        "selectedModel": "Mô hình đã chọn"
+      },
+      "whisper": {
+        "title": "Whisper",
+        "label": "Gợi ý ngôn ngữ",
+        "description": "Một câu mẫu bằng các ngôn ngữ bạn nói giúp Whisper nhận ra chúng."
       }
     }
   },
@@ -536,7 +577,7 @@
   },
   "accessibility": {
     "permissionsRequired": "Cần quyền truy cập",
-    "permissionsDescription": "Handy cần quyền truy cập để gõ văn bản đã chuyển đổi.",
+    "permissionsDescription": "Koz cần quyền truy cập để gõ văn bản đã chuyển đổi.",
     "openSettings": "Mở Cài đặt Hệ thống",
     "dismiss": "Bỏ qua"
   },
@@ -545,7 +586,7 @@
   },
   "appLanguage": {
     "title": "Ngôn ngữ ứng dụng",
-    "description": "Thay đổi ngôn ngữ giao diện của Handy"
+    "description": "Thay đổi ngôn ngữ giao diện của Koz"
   },
   "overlay": {
     "transcribing": "Đang chuyển đổi...",

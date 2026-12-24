@@ -88,7 +88,7 @@
     },
     "permissions": {
       "title": "権限が必要です",
-      "description": "Handyが正常に動作するにはいくつかの権限が必要です。",
+      "description": "Kozが正常に動作するにはいくつかの権限が必要です。",
       "microphone": {
         "title": "マイクへのアクセス",
         "description": "文字起こしのためにあなたの声を聞くために必要です。"
@@ -162,7 +162,7 @@
     "general": {
       "title": "一般",
       "shortcut": {
-        "title": "Handyショートカット",
+        "title": "Kozショートカット",
         "description": "音声録音を開始するキーボードショートカットを設定",
         "loading": "ショートカットを読み込み中...",
         "none": "ショートカットが設定されていません",
@@ -243,11 +243,11 @@
       },
       "autostart": {
         "label": "起動時に実行",
-        "description": "コンピューターにログインしたときにHandyを自動的に起動。"
+        "description": "コンピューターにログインしたときにKozを自動的に起動。"
       },
       "showTrayIcon": {
         "label": "トレイアイコンを表示",
-        "description": "システムトレイにHandyのアイコンを表示します。"
+        "description": "システムトレイにKozのアイコンを表示します。"
       },
       "overlay": {
         "title": "オーバーレイ位置",
@@ -408,7 +408,7 @@
       },
       "updateChecks": {
         "label": "アップデートを確認",
-        "description": "Handyの新しいバージョンを自動的にチェック"
+        "description": "Kozの新しいバージョンを自動的にチェック"
       },
       "soundTheme": {
         "label": "サウンドテーマ",
@@ -472,11 +472,11 @@
       "title": "概要",
       "version": {
         "title": "バージョン",
-        "description": "Handyの現在のバージョン"
+        "description": "Kozの現在のバージョン"
       },
       "appDataDirectory": {
         "title": "アプリデータディレクトリ",
-        "description": "Handyがデータを保存する場所"
+        "description": "Kozがデータを保存する場所"
       },
       "sourceCode": {
         "title": "ソースコード",
@@ -490,11 +490,52 @@
       },
       "acknowledgments": {
         "title": "謝辞",
+        "handy": {
+          "title": "Handy",
+          "description": "Koz の元になったプロジェクト",
+          "details": "Koz は、CJ Pais 氏と貢献者によるオープンソースの音声入力アプリ Handy をベースにしています。"
+        },
         "whisper": {
           "title": "Whisper.cpp",
           "description": "OpenAIのWhisper自動音声認識モデルの高性能推論",
-          "details": "Handyは高速でローカルな音声からテキストへの変換にWhisper.cppを使用しています。Georgi Gerganov氏と貢献者の皆様の素晴らしい仕事に感謝します。"
+          "details": "Kozは高速でローカルな音声からテキストへの変換にWhisper.cppを使用しています。Georgi Gerganov氏と貢献者の皆様の素晴らしい仕事に感謝します。"
         }
+      }
+    },
+    "koz": {
+      "wakeWord": {
+        "title": "ウェイクワード",
+        "label": "音声コマンド",
+        "description": "最後にウェイクワードとモードを言います。例：「{{example}}」",
+        "word": "ウェイクワード",
+        "wordDescription": "モードを知らせる言葉です。文末では決して言わない言葉を選んでください。"
+      },
+      "modes": {
+        "title": "モード",
+        "name": "モード名",
+        "trigger": "トリガー",
+        "raw": "そのままのテキスト",
+        "add": "モードを追加",
+        "duplicate": "このトリガーは別のモードで使われています。",
+        "needsAiModel": "テキストを書き換えるモードには AI モデルが必要です。後処理で選択してください。",
+        "showPostProcessing": "後処理を表示"
+      },
+      "routing": {
+        "title": "モデルの自動選択",
+        "label": "長さに応じてモデルを選ぶ",
+        "description": "短い音声には高速なモデル、長い音声には高精度なモデルを使います。",
+        "threshold": "しきい値（秒）",
+        "thresholdDescription": "5〜120 秒。",
+        "short": "短い音声",
+        "shortDescription": "しきい値未満で使うモデル。",
+        "long": "長い音声",
+        "longDescription": "しきい値以上で使うモデル。",
+        "selectedModel": "選択中のモデル"
+      },
+      "whisper": {
+        "title": "Whisper",
+        "label": "言語のヒント",
+        "description": "話す言語の例文を入れると、Whisper が認識しやすくなります。"
       }
     }
   },
@@ -536,7 +577,7 @@
   },
   "accessibility": {
     "permissionsRequired": "アクセシビリティ権限が必要です",
-    "permissionsDescription": "Handyが文字起こしテキストを入力するには、アクセシビリティ権限が必要です。",
+    "permissionsDescription": "Kozが文字起こしテキストを入力するには、アクセシビリティ権限が必要です。",
     "openSettings": "システム設定を開く",
     "dismiss": "閉じる"
   },
@@ -545,7 +586,7 @@
   },
   "appLanguage": {
     "title": "アプリケーション言語",
-    "description": "Handyインターフェースの言語を変更"
+    "description": "Kozインターフェースの言語を変更"
   },
   "overlay": {
     "transcribing": "文字起こし中...",
