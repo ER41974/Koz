@@ -45,6 +45,10 @@ impl TranscriptionManager {
 
     pub fn initiate_model_load(&self) {}
 
+    pub fn ensure_model(&self, _model_id: &str) -> Result<()> {
+        Ok(())
+    }
+
     pub fn get_current_model(&self) -> Option<String> {
         None
     }

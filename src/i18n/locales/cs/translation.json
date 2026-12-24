@@ -88,7 +88,7 @@
     },
     "permissions": {
       "title": "Vyžadována oprávnění",
-      "description": "Handy potřebuje několik oprávnění pro správné fungování.",
+      "description": "Koz potřebuje několik oprávnění pro správné fungování.",
       "microphone": {
         "title": "Přístup k mikrofonu",
         "description": "Potřebný pro zachycení vašeho hlasu k přepisu."
@@ -162,7 +162,7 @@
     "general": {
       "title": "Obecné",
       "shortcut": {
-        "title": "Zkratky Handy",
+        "title": "Zkratky Koz",
         "description": "Nastavte klávesové zkratky pro spuštění nahrávání řeči na text",
         "loading": "Načítám zkratky...",
         "none": "Žádné zkratky nejsou nastavené",
@@ -243,11 +243,11 @@
       },
       "autostart": {
         "label": "Spouštět při startu",
-        "description": "Automaticky spustit Handy po přihlášení do počítače."
+        "description": "Automaticky spustit Koz po přihlášení do počítače."
       },
       "showTrayIcon": {
         "label": "Zobrazit ikonu v systémové liště",
-        "description": "Zobrazit ikonu Handy v systémové liště."
+        "description": "Zobrazit ikonu Koz v systémové liště."
       },
       "overlay": {
         "title": "Pozice překryvu",
@@ -408,7 +408,7 @@
       },
       "updateChecks": {
         "label": "Kontrolovat aktualizace",
-        "description": "Automaticky kontrolovat nové verze Handy"
+        "description": "Automaticky kontrolovat nové verze Koz"
       },
       "soundTheme": {
         "label": "Zvukový motiv",
@@ -472,11 +472,11 @@
       "title": "O aplikaci",
       "version": {
         "title": "Verze",
-        "description": "Aktuální verze Handy"
+        "description": "Aktuální verze Koz"
       },
       "appDataDirectory": {
         "title": "Adresář dat aplikace",
-        "description": "Umístění, kde Handy ukládá data"
+        "description": "Umístění, kde Koz ukládá data"
       },
       "sourceCode": {
         "title": "Zdrojový kód",
@@ -490,11 +490,52 @@
       },
       "acknowledgments": {
         "title": "Poděkování",
+        "handy": {
+          "title": "Handy",
+          "description": "Projekt, ze kterého Koz vychází",
+          "details": "Koz vychází z Handy, open source aplikace pro diktování od CJ Paise a přispěvatelů."
+        },
         "whisper": {
           "title": "Whisper.cpp",
           "description": "Vysoce výkonné inferenční zpracování modelu automatického rozpoznávání řeči Whisper od OpenAI",
-          "details": "Handy používá Whisper.cpp pro rychlé lokální zpracování řeči na text. Díky skvělé práci Georgiho Gerganova a přispěvatelů."
+          "details": "Koz používá Whisper.cpp pro rychlé lokální zpracování řeči na text. Díky skvělé práci Georgiho Gerganova a přispěvatelů."
         }
+      }
+    },
+    "koz": {
+      "wakeWord": {
+        "title": "Klíčové slovo",
+        "label": "Hlasové příkazy",
+        "description": "Ukončete diktování klíčovým slovem a režimem, například „{{example}}“.",
+        "word": "Klíčové slovo",
+        "wordDescription": "Slovo, které ohlašuje režim. Zvolte takové, které nikdy neříkáte na konci věty."
+      },
+      "modes": {
+        "title": "Režimy",
+        "name": "Název režimu",
+        "trigger": "Spouštěč",
+        "raw": "Nezpracovaný text",
+        "add": "Přidat režim",
+        "duplicate": "Tento spouštěč už používá jiný režim.",
+        "needsAiModel": "Režimy, které text přepisují, potřebují model AI. Vyberte ho v části Následné zpracování.",
+        "showPostProcessing": "Zobrazit Následné zpracování"
+      },
+      "routing": {
+        "title": "Automatický model",
+        "label": "Vybírat model podle délky",
+        "description": "Použije rychlý model pro krátká diktování a přesný pro dlouhá.",
+        "threshold": "Hranice (sekundy)",
+        "thresholdDescription": "Od 5 do 120 sekund.",
+        "short": "Krátká diktování",
+        "shortDescription": "Model použitý pod hranicí.",
+        "long": "Dlouhá diktování",
+        "longDescription": "Model použitý od hranice výše.",
+        "selectedModel": "Vybraný model"
+      },
+      "whisper": {
+        "title": "Whisper",
+        "label": "Jazyková nápověda",
+        "description": "Ukázková věta v jazycích, kterými mluvíte, pomáhá Whisperu je rozpoznat."
       }
     }
   },
@@ -536,7 +577,7 @@
   },
   "accessibility": {
     "permissionsRequired": "Vyžadována oprávnění usnadnění přístupu",
-    "permissionsDescription": "Handy potřebuje oprávnění usnadnění přístupu, aby mohlo psát přepsaný text.",
+    "permissionsDescription": "Koz potřebuje oprávnění usnadnění přístupu, aby mohlo psát přepsaný text.",
     "openSettings": "Otevřít Nastavení systému",
     "dismiss": "Zavřít"
   },
@@ -545,7 +586,7 @@
   },
   "appLanguage": {
     "title": "Jazyk aplikace",
-    "description": "Změňte jazyk rozhraní Handy"
+    "description": "Změňte jazyk rozhraní Koz"
   },
   "overlay": {
     "transcribing": "Přepisuji...",

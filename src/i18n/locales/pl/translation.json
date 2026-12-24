@@ -88,7 +88,7 @@
     },
     "permissions": {
       "title": "Wymagane uprawnienia",
-      "description": "Handy potrzebuje kilku uprawnień, aby działać poprawnie.",
+      "description": "Koz potrzebuje kilku uprawnień, aby działać poprawnie.",
       "microphone": {
         "title": "Dostęp do mikrofonu",
         "description": "Wymagany do słyszenia Twojego głosu w celu transkrypcji."
@@ -162,7 +162,7 @@
     "general": {
       "title": "Ogólne",
       "shortcut": {
-        "title": "Skróty Handy",
+        "title": "Skróty Koz",
         "description": "Skonfiguruj skróty klawiaturowe do uruchamiania nagrywania mowy",
         "loading": "Wczytywanie skrótów...",
         "none": "Brak skonfigurowanych skrótów",
@@ -243,11 +243,11 @@
       },
       "autostart": {
         "label": "Uruchamiaj przy starcie",
-        "description": "Automatycznie uruchamiaj Handy po zalogowaniu."
+        "description": "Automatycznie uruchamiaj Koz po zalogowaniu."
       },
       "showTrayIcon": {
         "label": "Pokaż ikonę w zasobniku",
-        "description": "Wyświetlaj ikonę Handy w zasobniku systemowym."
+        "description": "Wyświetlaj ikonę Koz w zasobniku systemowym."
       },
       "overlay": {
         "title": "Pozycja nakładki",
@@ -408,7 +408,7 @@
       },
       "updateChecks": {
         "label": "Sprawdzaj aktualizacje",
-        "description": "Automatycznie sprawdzaj nowe wersje Handy"
+        "description": "Automatycznie sprawdzaj nowe wersje Koz"
       },
       "soundTheme": {
         "label": "Motyw dźwiękowy",
@@ -472,11 +472,11 @@
       "title": "O programie",
       "version": {
         "title": "Wersja",
-        "description": "Aktualna wersja Handy"
+        "description": "Aktualna wersja Koz"
       },
       "appDataDirectory": {
         "title": "Katalog danych aplikacji",
-        "description": "Miejsce, gdzie Handy przechowuje swoje dane"
+        "description": "Miejsce, gdzie Koz przechowuje swoje dane"
       },
       "sourceCode": {
         "title": "Kod źródłowy",
@@ -490,11 +490,52 @@
       },
       "acknowledgments": {
         "title": "Podziękowania",
+        "handy": {
+          "title": "Handy",
+          "description": "Projekt, na którym oparto Koz",
+          "details": "Koz bazuje na Handy, otwartoźródłowej aplikacji do dyktowania autorstwa CJ Paisa i współtwórców."
+        },
         "whisper": {
           "title": "Whisper.cpp",
           "description": "Wydajne wykonywanie modelu rozpoznawania mowy Whisper od OpenAI",
-          "details": "Handy używa Whisper.cpp do szybkiego, lokalnego przetwarzania mowy na tekst. Dzięki niesamowitej pracy Georgi Gerganova i współtwórców."
+          "details": "Koz używa Whisper.cpp do szybkiego, lokalnego przetwarzania mowy na tekst. Dzięki niesamowitej pracy Georgi Gerganova i współtwórców."
         }
+      }
+    },
+    "koz": {
+      "wakeWord": {
+        "title": "Słowo kluczowe",
+        "label": "Polecenia głosowe",
+        "description": "Zakończ dyktowanie słowem kluczowym i trybem, na przykład „{{example}}”.",
+        "word": "Słowo kluczowe",
+        "wordDescription": "Słowo zapowiadające tryb. Wybierz takie, którego nigdy nie mówisz na końcu zdania."
+      },
+      "modes": {
+        "title": "Tryby",
+        "name": "Nazwa trybu",
+        "trigger": "Wyzwalacz",
+        "raw": "Surowy tekst",
+        "add": "Dodaj tryb",
+        "duplicate": "Inny tryb używa już tego wyzwalacza.",
+        "needsAiModel": "Tryby przepisujące tekst wymagają modelu AI. Wybierz go w sekcji „Postproces”.",
+        "showPostProcessing": "Pokaż Postproces"
+      },
+      "routing": {
+        "title": "Automatyczny model",
+        "label": "Wybieraj model według czasu",
+        "description": "Używa szybkiego modelu do krótkich dyktand i dokładnego do długich.",
+        "threshold": "Limit (sekundy)",
+        "thresholdDescription": "Od 5 do 120 sekund.",
+        "short": "Krótkie dyktanda",
+        "shortDescription": "Model używany poniżej limitu.",
+        "long": "Długie dyktanda",
+        "longDescription": "Model używany od limitu wzwyż.",
+        "selectedModel": "Wybrany model"
+      },
+      "whisper": {
+        "title": "Whisper",
+        "label": "Wskazówka językowa",
+        "description": "Przykładowe zdanie w językach, którymi mówisz, pomaga Whisperowi je rozpoznać."
       }
     }
   },
@@ -536,7 +577,7 @@
   },
   "accessibility": {
     "permissionsRequired": "Wymagane uprawnienia dostępności",
-    "permissionsDescription": "Handy potrzebuje uprawnień dostępności, aby wpisywać transkrybowany tekst.",
+    "permissionsDescription": "Koz potrzebuje uprawnień dostępności, aby wpisywać transkrybowany tekst.",
     "openSettings": "Otwórz ustawienia systemowe",
     "dismiss": "Zamknij"
   },
@@ -545,7 +586,7 @@
   },
   "appLanguage": {
     "title": "Język aplikacji",
-    "description": "Zmień język interfejsu Handy"
+    "description": "Zmień język interfejsu Koz"
   },
   "overlay": {
     "transcribing": "Transkrypcja...",

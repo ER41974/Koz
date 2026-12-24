@@ -1,0 +1,6 @@
+# Newer toolchains lay out build directories in a way that ort-sys 2.0.0-rc.10
+# does not support: on Windows its build script fails to copy DirectML.dll.
+# Unpin once transcribe-rs and vad-rs depend on a fixed ort-sys.
+[toolchain]
+channel = "1.97.0"
+components = ["rustfmt", "clippy"]

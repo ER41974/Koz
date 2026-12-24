@@ -1,12 +1,12 @@
 # Build Instructions
 
-This guide covers how to set up the development environment and build Handy from source across different platforms.
+This guide covers how to set up the development environment and build Koz from source across different platforms.
 
 ## Prerequisites
 
 ### All Platforms
 
-- [Rust](https://rustup.rs/) (latest stable)
+- [Rust](https://rustup.rs/): the version pinned in `rust-toolchain.toml` installs itself
 - [Bun](https://bun.sh/) package manager
 - [Tauri Prerequisites](https://tauri.app/start/prerequisites/)
 
@@ -52,8 +52,8 @@ This guide covers how to set up the development environment and build Handy from
 ### 1. Clone the Repository
 
 ```bash
-git clone git@github.com:cjpais/Handy.git
-cd Handy
+git clone git@github.com:ER41974/Koz.git
+cd Koz
 ```
 
 ### 2. Install Dependencies

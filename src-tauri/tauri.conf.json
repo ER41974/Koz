@@ -70,7 +70,6 @@
       }
     },
     "windows": {
-      "signCommand": "",
       "nsis": {
         "installMode": "currentUser",
         "installerIcon": "icons/icon.ico",
