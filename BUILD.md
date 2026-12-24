@@ -6,7 +6,7 @@ This guide covers how to set up the development environment and build Koz from s
 
 ### All Platforms
 
-- [Rust](https://rustup.rs/) (latest stable)
+- [Rust](https://rustup.rs/): the version pinned in `rust-toolchain.toml` installs itself
 - [Bun](https://bun.sh/) package manager
 - [Tauri Prerequisites](https://tauri.app/start/prerequisites/)
 
